@@ -16,85 +16,73 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="meta">N=Me App · Last updated: September 1, 2026</p>
-
+  <p class="meta">N=Me App · Last updated: November 26, 2026</p>
   <p>N=Me is a personal health tracking app. This Privacy Policy explains what information N=Me processes, where it goes, how long it is retained, and the choices available to you.</p>
-
+  <p><strong>Local use:</strong> This version does not offer N=Me registration, sign-in or account sync. Analysis runs on this device without a N=Me account. Oura authorization, optional iCloud sync and device authentication remain separate features.</p>
   <h2>1. Data We Collect</h2>
   <p>N=Me processes only information you provide, authorize, or generate by using an optional feature:</p>
   <ul>
-    <li><strong>Profile name</strong> — An optional name you enter in the app. It is stored locally on your device.</li>
+    <li><strong>Profile name</strong> — An optional display name stored locally on your device.</li>
     <li><strong>Apple Health data</strong> — Steps, heart rate, sleep, HRV, cycle and reproductive-health metrics, and other HealthKit types you authorize. N=Me reads this information from Apple Health and stores an imported copy locally.</li>
-    <li><strong>Oura health data</strong> — If you connect Oura, N=Me requests only the daily, heart-rate, daily blood-oxygen, workout, and session scopes. It converts supported responses into the health values and event timing needed by the app; it does not request your Oura email, personal profile, tags, or device configuration, and does not retain complete API responses. Imported values stay on your device. Access and refresh tokens are stored in the device Keychain.</li>
+    <li><strong>Oura health data</strong> — If you connect Oura, N=Me requests only the daily, heart-rate, daily blood-oxygen, workout, and session scopes. Current imports convert supported responses into the health values and event timing needed by the app; they do not request your Oura email, personal profile, tags, or device configuration, and do not retain complete API responses. Inputs retained by earlier prerelease versions may remain in local records or maintenance backups to avoid destructive upgrades. Imported values stay on your device. Access and refresh tokens are stored in the device Keychain.</li>
     <li><strong>Location and environment data</strong> — When an environment import runs while the app is open, the current location is used with Apple WeatherKit for weather. Coordinates rounded to two decimal places are sent through N=Me's Cloudflare Worker to OpenAQ for nearby air-quality measurements. N=Me stores returned environmental values and source attribution, not coordinates, location accuracy, altitude, or location history.</li>
     <li><strong>Habit and lifestyle records</strong> — Data you manually enter into the app (e.g., mood, energy, custom items you create).</li>
-    <li><strong>Lab investigations and saved reports</strong> — Experiments and reports you design or save, including notes, tracked field names, date ranges, results, and statistical summaries.</li>
-    <li><strong>Purchase information</strong> — When subscriptions are available, RevenueCat processes an anonymous app user identifier, App Store receipt and purchase or subscription status, basic device and operating-system information, and service timestamps to provide and restore Premium access. N=Me does not give RevenueCat your profile name or health records.</li>
+    <li><strong>Lab investigations and saved reports</strong> — Experiments and reports you design or save, including notes, tracked field names, date ranges, individual dated chart values, results, and statistical summaries.</li>
   </ul>
-
   <h2>2. How We Use Your Data</h2>
   <ul>
     <li>To power the core features of the app: trend analysis, correlation discovery, and personal experiments.</li>
-    <li>To create a JSON backup or CSV export when you choose to export your local data. The current app does not restore these files.</li>
+    <li>To create an export when you choose to copy your local data. You can restore N=Me v7 JSON and v8/v9 archives into a review area; existing conflicts require a choice. Saving an arbitrary CSV, Excel or TXT original does not automatically parse its contents.</li>
     <li>To sync eligible app data through your private iCloud database when you enable iCloud sync.</li>
-    <li>To provide, validate, restore, and manage optional Premium subscriptions.</li>
     <li>We do <strong>not</strong> use your data for advertising, marketing, or analytics.</li>
     <li>We do <strong>not</strong> sell your data to any third party.</li>
   </ul>
-
   <h2>3. Data Storage</h2>
   <p>Your data is stored as follows:</p>
   <ul>
     <li><strong>Locally on your device</strong> — in a private SQLite database.</li>
-    <li><strong>Raw health data</strong> — Imported Apple Health readings and normalized Oura values remain on this device and are excluded from N=Me CloudKit sync.</li>
-    <li><strong>iCloud (optional)</strong> — If you enable iCloud sync, custom items, manual records, saved reports, Lab investigations, environment records, and related app data are synced to your private CloudKit database managed by Apple. Saved reports may contain notes, health-field names, date ranges, and statistics derived on-device from health data, such as correlations, group means, or significance results. Raw Apple Health and Oura readings are not included.</li>
+    <li><strong>Raw health data</strong> — Imported Apple Health readings and normalized Oura values remain local and are excluded from N=Me CloudKit sync. This version does not upload them to an N=Me account service.</li>
+    <li><strong>iCloud (optional)</strong> — If you enable iCloud sync, custom items, manual records and links, structured file observations with their minimal file/source metadata, full saved reports, Lab investigations, and environment observations with their original timestamps, units and sources are synced to your private CloudKit database managed by Apple. Saved reports may contain notes, health-field names, date ranges, and statistics derived on-device from health data, such as correlations, group means, or significance results. Full reports may also include dated daily values and observation-level chart points derived from Apple Health, Oura, or manual entries. The imported Apple Health and Oura datasets themselves, provider documents, standalone findings, profile, settings, credentials, and imported original files are not synced.</li>
+    <li><strong>Imported original files</strong> — Originals are stored locally with their own identifiers and integrity hashes. Parsed observations retain file and source references; imports are not automatically merged with HealthKit or API records. Available originals are included when you explicitly export a portable archive. An archive made on a device without an original preserves its metadata and observations and explicitly marks the original as unavailable.</li>
     <li><strong>Backup and export files</strong> — Export files include local app datasets, including imported provider records. They are written to a temporary app file, presented through the iOS share sheet, and removed from the app cache after the share flow. Any copy you save is controlled by the destination you select.</li>
+    <li><strong>Local maintenance backups</strong> — Before supported database upgrades, N=Me creates a local SQLite snapshot, verifies an isolated restored copy, and retains the verified snapshot in its private app storage. A recovery screen can also save a rescue copy at your request. These snapshots may contain all local datasets and settings; they are not uploaded by N=Me or included in CloudKit sync. Delete Local Data removes app-managed maintenance backups and connection credentials as well as live local records. Copies you save elsewhere remain under your control. The app does not offer a general restore/import interface for these snapshots.</li>
   </ul>
   <p>N=Me operates two minimal services hosted by Cloudflare: an Oura OAuth broker and an OpenAQ proxy. The OAuth broker processes authorization codes and tokens in memory only to exchange, refresh, or revoke Oura access. The OpenAQ proxy receives rounded coordinates, keeps the OpenAQ API key out of the app, and returns supported nearby measurements and attribution. Neither service maintains a user database or persists tokens or health data. Cloudflare may process ordinary request metadata, such as an IP address, under its own privacy policy.</p>
-
   <h2>4. Data Sharing</h2>
-  <p>We do not sell personal data, use health or location information for advertising, or run advertising or general product-analytics SDKs. Information is disclosed only when you use the related service: current location to Apple WeatherKit; rounded coordinates to the Cloudflare-hosted OpenAQ proxy and OpenAQ; Oura authorization credentials through the Cloudflare-hosted OAuth broker; authorized API requests to Oura; eligible app data to your private CloudKit database; purchase information to Apple and RevenueCat; or an export to the destination you choose. Where N=Me controls a processor, it limits processing to the service purpose and requires appropriate protection. Independent services also process information under the policies linked below.</p>
-
+  <p>We do not sell personal data, use health or location information for advertising, or run advertising or general product-analytics SDKs. Information is disclosed only when you use the related service: current location to Apple WeatherKit; rounded coordinates to the Cloudflare-hosted OpenAQ proxy and OpenAQ; Oura authorization credentials through the Cloudflare-hosted OAuth broker; authorized API requests to Oura; eligible app data to your private CloudKit database; or an export to the destination you choose. Where N=Me controls a processor, it limits processing to the service purpose and requires appropriate protection. Independent services also process information under the policies linked below.</p>
   <h2>5. Third-Party Services</h2>
   <ul>
-    <li><strong>Apple HealthKit, WeatherKit, iCloud, and App Store</strong> — used for authorized health imports, local weather, optional private CloudKit sync, and subscription purchases. Weather attribution is shown in the environment screen. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.</li>
+    <li><strong>Apple HealthKit, WeatherKit, and iCloud</strong> — used for authorized health imports, local weather, and optional private CloudKit sync. Weather attribution is shown under Settings → Permissions → Location details. See <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>.</li>
     <li><strong>Oura</strong> — used only after you connect an Oura account to authorize and import the selected Oura data. See <a href="https://ouraring.com/privacy-policy" target="_blank" rel="noopener noreferrer">Oura's Privacy Policy</a>.</li>
     <li><strong>Cloudflare</strong> — hosts the stateless Oura OAuth broker and OpenAQ proxy. See <a href="https://www.cloudflare.com/policies/privacy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a>.</li>
     <li><strong>OpenAQ</strong> — receives rounded coordinates from the proxy to return nearby public air-quality measurements. N=Me filters for sources marked as permitting commercial use and displays source attribution when available. See <a href="https://openaq.org/about/initiatives/open-data/" target="_blank" rel="noopener noreferrer">OpenAQ's Open Data information</a>.</li>
-    <li><strong>RevenueCat</strong> — manages optional subscriptions and validates App Store receipts using an anonymous app user identifier. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat's Privacy Policy</a>.</li>
   </ul>
-
   <h2>6. Retention and Deletion</h2>
   <ul>
-    <li><strong>Local app data</strong> — Retained until you delete individual records, clear imported health data, or use Settings → Data Management → Delete Local Data. Local deletion also removes locally stored Oura credentials, but does not delete iCloud data, Oura's source records, Apple purchase history, or records RevenueCat must retain for subscription administration or legal obligations.</li>
-    <li><strong>Oura access</strong> — Tokens remain in the device Keychain until they expire, you disconnect Oura, or you delete local data. Disconnecting waits for an active sync to finish, revokes access where the provider is reachable, removes credentials, and deletes Oura data imported into N=Me. It does not delete source records in Oura Cloud.</li>
-    <li><strong>iCloud data</strong> — Retained in your private CloudKit database until you use Delete iCloud Data or Apple deletes it under your iCloud account settings and policies. Turning off automatic sync alone does not delete existing iCloud data.</li>
+    <li><strong>Local app data</strong> — Retained until you delete individual records, explicitly delete records, or use Settings → Data Management → Delete Local Data. Local deletion also removes locally stored Oura credentials, but does not delete iCloud data, or Oura's source records.</li>
+    <li><strong>Oura access</strong> — Tokens are stored in the device Keychain for the connected library and used to access Oura and refresh authorization. Expiration does not automatically delete stored credentials. Disconnecting Oura or deleting that library's local data removes its locally stored Oura credentials. Disconnecting waits for an active sync to finish and attempts to revoke provider access; local credentials are removed even if the revocation request fails. Disconnecting keeps Oura data already imported into N=Me and does not delete source records in Oura Cloud.</li>
+    <li><strong>Earlier account previews</strong> — This update keeps local records, files and device keys, removes N=Me sign-in and stops N=Me account network activity. It does not delete previously uploaded remote records or cloud accounts. Previously bound libraries remain separate local libraries and are not automatically uploaded to iCloud. Local library access is available in Data Management; opening another library requires device authentication. Contact us about data retained by an earlier preview.</li>
+    <li><strong>iCloud data</strong> — Retained in your private CloudKit database until you use Delete iCloud Data or Apple deletes it under your iCloud account settings and policies. Turning off automatic sync alone does not delete existing iCloud data. Devices that retain local copies can upload the data again when they sync. Turn off automatic sync on your other devices before deleting iCloud data.</li>
     <li><strong>OAuth broker</strong> — Does not persist authorization codes or tokens. Signed authorization state expires after approximately ten minutes.</li>
-    <li><strong>RevenueCat and other providers</strong> — Retention is governed by the linked provider policies and applicable purchase-record obligations. You may contact us about a provider-data request associated with N=Me.</li>
+    <li><strong>Other providers</strong> — Retention is governed by the linked provider policies. You may contact us about a provider-data request associated with N=Me.</li>
   </ul>
-
   <h2>7. Your Choices and Rights</h2>
   <ul>
     <li><strong>Access and export</strong> — View records in the app or use Settings → Data Management → Export Data for a JSON or CSV copy of local app datasets.</li>
     <li><strong>Correct or delete local data</strong> — Edit or delete individual records, or use Settings → Data Management → Delete Local Data.</li>
     <li><strong>Revoke Health access</strong> — In the Health app, open your profile → Privacy → Apps → N=Me. Clearing N=Me's local Health cache does not delete the source data in Apple Health.</li>
     <li><strong>Revoke Location access</strong> — Go to iOS Settings → Privacy & Security → Location Services → N=Me.</li>
-    <li><strong>Disconnect Oura</strong> — Use Settings → Permissions → Oura Ring to revoke access and delete Oura data imported into N=Me.</li>
+    <li><strong>Disconnect Oura</strong> — Use Settings → Permissions → Oura Ring to remove the current library's locally stored connection credentials and attempt to revoke provider access. Local credentials are removed even if the revocation request fails. Previously imported Oura history stays on this device; use Data Management to clear it separately.</li>
     <li><strong>Delete iCloud data</strong> — Use Settings → Data Management → Delete iCloud Data while keeping local and raw health data intact.</li>
-    <li><strong>Manage subscriptions</strong> — Manage or cancel through your Apple ID subscription settings. Contact us for questions about RevenueCat processing associated with N=Me.</li>
   </ul>
   <p>Depending on where you live, you may also have legal rights to request access, correction, deletion, restriction, or information about processing. Contact us using the address below. We may need enough information to verify and locate the relevant data.</p>
-
   <h2>8. Children's Privacy</h2>
   <p>N=Me is not directed at children under 13. If local law requires parental consent at a higher age, use by a minor should occur only with authorization from a parent or guardian. We do not knowingly operate an account service for children.</p>
-
   <h2>9. Security and International Processing</h2>
   <p>N=Me uses platform protections such as the iOS app sandbox, Keychain, TLS, and private CloudKit databases. No method is completely secure. Third-party services may process information in countries other than your own, as described in their policies.</p>
-
   <h2>10. Changes to This Policy</h2>
   <p>We may update this Privacy Policy as the app or legal requirements change. The date above identifies the current version. We will provide additional notice or request consent before a material new use when required by law.</p>
-
   <h2>11. Contact</h2>
-  <p>For privacy questions or requests, email <a href="mailto:dingxiaoying073@gmail.com">dingxiaoying073@gmail.com</a>. App provider and data controller: XIAOYING DING.</p>
+  <p>For privacy questions or requests, email <a href="mailto:meme.265833@gmail.com">meme.265833@gmail.com</a>. App provider and data controller: XIAOYING DING.</p>
 </body>
 </html>
